@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About | Yuto Niki</title>
+  <meta name="description" content="Biography, research themes, and academic achievements of Yuto Niki." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Yuto Niki" />
+  <meta property="og:title" content="About | Yuto Niki" />
+  <meta property="og:description" content="Biography, research themes, and academic achievements of Yuto Niki." />
+  <meta property="og:url" content="https://eucaly-labs.net/about/" />
+  <meta property="og:image" content="https://eucaly-labs.net/images/profile.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="About | Yuto Niki" />
+  <meta name="twitter:description" content="Biography, research themes, and academic achievements of Yuto Niki." />
+  <meta name="twitter:image" content="https://eucaly-labs.net/images/profile.jpg" />
+  <link rel="icon" href="../images/profile.jpg" type="image/jpeg" />
+  <link rel="apple-touch-icon" href="../images/profile.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Noto+Sans+JP:wght@400;500&family=Shippori+Mincho:wght@500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script src="../script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="brand">
+        <span class="brand-name">Yuto Niki</span>
+        <span class="brand-domain">eucaly-labs.net</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="../index.html" data-en="Home" data-ja="ホーム">Home</a></li>
+          <li><a href="./" aria-current="page" data-en="About" data-ja="自己紹介">About</a></li>
+          <li><a href="../works/" data-en="Works" data-ja="作品">Works</a></li>
+          <li><a href="../blog/" data-en="Blog" data-ja="ブログ">Blog</a></li>
+          <li><a href="../links/" data-en="Links" data-ja="リンク集">Links</a></li>
+        </ul>
+
+        <span class="header-updated" data-last-updated></span>
+
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang-choice="en" aria-pressed="true">EN</button>
+          <span class="lang-sep" aria-hidden="true">/</span>
+          <button type="button" class="lang-btn" data-lang-choice="ja" aria-pressed="false">JA</button>
+        </div>
+      </nav>
+
+      <div class="mobile-controls">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang-choice="en" aria-pressed="true">EN</button>
+          <span class="lang-sep" aria-hidden="true">/</span>
+          <button type="button" class="lang-btn" data-lang-choice="ja" aria-pressed="false">JA</button>
+        </div>
+        <button id="menuToggle" type="button" class="menu-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileMenu">
+          <span class="menu-icon" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobileMenu" class="mobile-menu" aria-label="Mobile">
+      <div class="container">
+        <ul class="mobile-nav-list">
+          <li><a href="../index.html" data-en="Home" data-ja="ホーム">Home</a></li>
+          <li><a href="./" aria-current="page" data-en="About" data-ja="自己紹介">About</a></li>
+          <li><a href="../works/" data-en="Works" data-ja="作品">Works</a></li>
+          <li><a href="../blog/" data-en="Blog" data-ja="ブログ">Blog</a></li>
+          <li><a href="../links/" data-en="Links" data-ja="リンク集">Links</a></li>
+        </ul>
+        <div class="mobile-updated" data-last-updated></div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-header">
+      <div class="container">
+        <p class="page-kicker" data-en="Profile &amp; Curriculum Vitae" data-ja="プロフィール・研究">Profile &amp; Curriculum Vitae</p>
+        <h1 class="page-heading" data-en="About" data-ja="自己紹介">About</h1>
+        <p class="page-lead"
+           data-en="Background, academic biography, research interests, and selected achievements."
+           data-ja="経歴、研究テーマ、および学会発表などの業績をまとめています。">
+          Background, academic biography, research interests, and selected achievements.
+        </p>
+      </div>
+    </section>
+
+    <section id="profile" class="section">
+      <div class="container section-grid">
+        <div class="section-heading">
+          <span class="section-num">01</span>
+          <h2 class="section-title" data-en="Profile" data-ja="概要">Profile</h2>
+        </div>
+
+        <div>
+          <p class="about-body"
+             data-en="I am a second-year master’s student at Okayama University. I belong to the Medical Information Network Laboratory, where I conduct research on communication protocols. I also work as a technical assistant at Okayama University Hospital, focusing on pathological image analysis for breast cancer. In addition, I am involved in collaborative research projects with companies, support AI education classes for high school students through the DX High School program, and work on personal development projects as a hobby."
+             data-ja="岡山大学大学院 修士2年です．医用情報ネットワーク学研究室に所属し，通信プロトコルに関する研究を行っています．また，岡山大学病院では技術補佐として，乳癌の病理画像解析にも取り組んでいます．そのほか，企業との共同研究や，高校生向けのAI活用授業（DXハイスクール）の支援，趣味での個人開発なども行っています．">
+            I am a second-year master’s student at Okayama University. I belong to the Medical Information Network Laboratory, where I conduct research on communication protocols. I also work as a technical assistant at Okayama University Hospital, focusing on pathological image analysis for breast cancer. In addition, I am involved in collaborative research projects with companies, support AI education classes for high school students through the DX High School program, and work on personal development projects as a hobby.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="biography" class="section">
+      <div class="container section-grid">
+        <div class="section-heading">
+          <span class="section-num">02</span>
+          <h2 class="section-title" data-en="Biography" data-ja="略歴">Biography</h2>
+        </div>
+
+        <ol class="bio-list">
+          <li class="bio-item">
+            <span class="bio-period">2025/04 —</span>
+            <span class="bio-desc"
+                  data-en="Okayama University, Graduate School of Interdisciplinary Science and Engineering in Health Systems, Medical Devices and Materials Engineering Section"
+                  data-ja="岡山大学　大学院ヘルスシステム統合科学研究科　医療機器医用材料部門">
+              Okayama University, Graduate School of Interdisciplinary Science and Engineering in Health Systems, Medical Devices and Materials Engineering Section
+            </span>
+          </li>
+          <li class="bio-item">
+            <span class="bio-period">2025/04 —</span>
+            <span class="bio-desc"
+                  data-en="Okayama University Hospital, Center of Clinical Oncology, Technical Assistant"
+                  data-ja="岡山大学病院　腫瘍センター　技術補佐員">
+              Okayama University Hospital, Center of Clinical Oncology, Technical Assistant
+            </span>
+          </li>
+          <li class="bio-item">
+            <span class="bio-period">2024/09 — 2025/03</span>
+            <span class="bio-desc"
+                  data-en="Okayama University, Graduate School of Medicine, Dentistry, and Pharmaceutical Sciences, Technical Assistant"
+                  data-ja="岡山大学　医歯薬学域　技術補佐員">
+              Okayama University, Graduate School of Medicine, Dentistry, and Pharmaceutical Sciences, Technical Assistant
+            </span>
+          </li>
+          <li class="bio-item">
+            <span class="bio-period">2022/04 — 2025/03</span>
+            <span class="bio-desc"
+                  data-en="Communication and Network Engineering Track"
+                  data-ja="ネットワーク工学コース">
+              Communication and Network Engineering Track
+            </span>
+          </li>
+          <li class="bio-item">
+            <span class="bio-period">2021/04 — 2025/03</span>
+            <span class="bio-desc"
+                  data-en="Okayama University, School of Engineering, Information Technology, Electrical Engineering, and Mathematical and Data Sciences Program"
+                  data-ja="岡山大学　工学部工学科　情報・電気・数理データサイエンス系">
+              Okayama University, School of Engineering, Information Technology, Electrical Engineering, and Mathematical and Data Sciences Program
+            </span>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="research" class="section">
+      <div class="container section-grid">
+        <div class="section-heading">
+          <span class="section-num">03</span>
+          <h2 class="section-title" data-en="Research" data-ja="研究">Research</h2>
+        </div>
+
+        <div class="research-list">
+          <article class="research-item">
+            <div class="research-header">
+              <span class="research-num">01</span>
+              <h3 class="research-title"
+                  data-en="Multipath TCP Congestion Control Algorithms"
+                  data-ja="Multipath TCP の輻輳制御アルゴリズム">
+                Multipath TCP Congestion Control Algorithms
+              </h3>
+            </div>
+            <p class="research-desc"
+               data-en="Research on improving throughput fairness between Multipath TCP and standard TCP under heterogeneous network conditions, with a focus on congestion control behavior and practical evaluation."
+               data-ja="異種ネットワーク条件下において、Multipath TCP と通常の TCP のスループット公平性を改善する研究です。輻輳制御の挙動と実験評価を行っています。">
+              Research on improving throughput fairness between Multipath TCP and standard TCP under heterogeneous network conditions, with a focus on congestion control behavior and practical evaluation.
+            </p>
+            <ul class="tag-list">
+              <li class="tag">MPTCP</li>
+              <li class="tag">Congestion Control</li>
+              <li class="tag">Fairness</li>
+            </ul>
+          </article>
+
+          <article class="research-item">
+            <div class="research-header">
+              <span class="research-num">02</span>
+              <h3 class="research-title"
+                  data-en="Dominant Mechanism of Resistance to CDK4/6 Inhibitors"
+                  data-ja="CDK4/6阻害剤に対する抵抗の主要メカニズム">
+                Dominant Mechanism of Resistance to CDK4/6 Inhibitors
+              </h3>
+            </div>
+            <p class="research-desc"
+               data-en="Research on the dominant mechanisms of resistance to CDK4/6 inhibitors in cancer cells, focusing on molecular targets and therapeutic strategies."
+               data-ja="がん細胞における CDK4/6阻害剤に対する抵抗の主要メカニズムに関する研究で、分子標的と治療戦略に焦点を当てています。">
+              Research on the dominant mechanisms of resistance to CDK4/6 inhibitors in cancer cells, focusing on molecular targets and therapeutic strategies.
+            </p>
+            <ul class="tag-list">
+              <li class="tag">AI</li>
+              <li class="tag">Embedded</li>
+              <li class="tag">Web Systems</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="achievements" class="section">
+      <div class="container section-grid">
+        <div class="section-heading">
+          <span class="section-num">04</span>
+          <h2 class="section-title" data-en="Achievements" data-ja="業績">Achievements</h2>
+        </div>
+
+        <ol class="pub-list">
+          <li class="pub-item">
+            <div class="pub-content">
+              Maki Tanioka, Taiyo Nakayama, <span class="author-self">Yuto Niki</span>, Kosuke Tohda, Taichi Hirose, Daisuke Takabatake, Kenichi Morooka, Akihiro Nakaya, Tadahiko Shien.
+              <span class="pub-title">"Deep Learning-guided Spatial Transcriptomics Identifies KRAS signaling as the Dominant Mechanism of Resistance to CDK4/6 Inhibitors"</span>,
+              <span class="pub-venue">San Antonio Breast Cancer Symposium</span>, PS3-06-18, Dec 9, 2025.
+            </div>
+          </li>
+
+          <li class="pub-item">
+            <div class="pub-content">
+              <span class="author-self">Yuto Niki</span>, Hideyoshi Miura, Yuya Tarutani, Yukinobu Fukushima, Tokumi Yokohira.
+              <span class="pub-title">"Investigation of Throughput Fairness in an Environment of Coexistence of Single Path TCP and Multipath TCP − Case of Coexistence of CUBIC and LIA"</span>,
+              <span class="pub-venue">IECIE Society Conference 2025</span>.
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 Yuto Niki</span>
+      <span>eucaly-labs.net</span>
+    </div>
+  </footer>
+</body>
+</html>

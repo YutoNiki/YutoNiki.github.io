@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Multipath TCP の輻輳制御と公平性についてのメモ | Yuto Niki</title>
+  <meta name="description" content="これはブログページのデザイン確認用サンプル記事です。note からエクスポートした WXR（.xml または .zip）を取り込むと、実際の記事へ置き換わります。" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Yuto Niki" />
+  <meta property="og:title" content="Multipath TCP の輻輳制御と公平性についてのメモ | Yuto Niki" />
+  <meta property="og:description" content="これはブログページのデザイン確認用サンプル記事です。note からエクスポートした WXR（.xml または .zip）を取り込むと、実際の記事へ置き換わります。" />
+  <meta property="og:url" content="https://eucaly-labs.net/blog/posts/mptcp-congestion-control-notes.html" />
+  <meta property="og:image" content="https://eucaly-labs.net/images/profile.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Multipath TCP の輻輳制御と公平性についてのメモ | Yuto Niki" />
+  <meta name="twitter:description" content="これはブログページのデザイン確認用サンプル記事です。note からエクスポートした WXR（.xml または .zip）を取り込むと、実際の記事へ置き換わります。" />
+  <meta name="twitter:image" content="https://eucaly-labs.net/images/profile.jpg" />
+  <link rel="icon" href="../../images/profile.jpg" type="image/jpeg" />
+  <link rel="apple-touch-icon" href="../../images/profile.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Noto+Sans+JP:wght@400;500&family=Shippori+Mincho:wght@500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../styles.css" />
+  <script src="../../script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../../index.html" class="brand">
+        <span class="brand-name">Yuto Niki</span>
+        <span class="brand-domain">eucaly-labs.net</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="../../index.html" data-en="Home" data-ja="ホーム">Home</a></li>
+          <li><a href="../../about/" data-en="About" data-ja="自己紹介">About</a></li>
+          <li><a href="../../works/" data-en="Works" data-ja="作品">Works</a></li>
+          <li><a href="../../blog/" aria-current="page" data-en="Blog" data-ja="ブログ">Blog</a></li>
+          <li><a href="../../links/" data-en="Links" data-ja="リンク集">Links</a></li>
+        </ul>
+
+        <span class="header-updated" data-last-updated></span>
+
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang-choice="en" aria-pressed="true">EN</button>
+          <span class="lang-sep" aria-hidden="true">/</span>
+          <button type="button" class="lang-btn" data-lang-choice="ja" aria-pressed="false">JA</button>
+        </div>
+      </nav>
+
+      <div class="mobile-controls">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang-choice="en" aria-pressed="true">EN</button>
+          <span class="lang-sep" aria-hidden="true">/</span>
+          <button type="button" class="lang-btn" data-lang-choice="ja" aria-pressed="false">JA</button>
+        </div>
+        <button id="menuToggle" type="button" class="menu-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileMenu">
+          <span class="menu-icon" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobileMenu" class="mobile-menu" aria-label="Mobile">
+      <div class="container">
+        <ul class="mobile-nav-list">
+          <li><a href="../../index.html" data-en="Home" data-ja="ホーム">Home</a></li>
+          <li><a href="../../about/" data-en="About" data-ja="自己紹介">About</a></li>
+          <li><a href="../../works/" data-en="Works" data-ja="作品">Works</a></li>
+          <li><a href="../../blog/" aria-current="page" data-en="Blog" data-ja="ブログ">Blog</a></li>
+          <li><a href="../../links/" data-en="Links" data-ja="リンク集">Links</a></li>
+        </ul>
+        <div class="mobile-updated" data-last-updated></div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="article-wrap">
+    <article class="article-container">
+      <a href="../index.html" class="article-back" data-en="← Back to Blog" data-ja="← ブログ一覧へ">← Back to Blog</a>
+
+      <header class="article-header">
+        <div class="article-meta">
+          <time datetime="2026-03-15">2026-03-15</time>
+          
+        </div>
+        <h1 class="article-title">Multipath TCP の輻輳制御と公平性についてのメモ</h1>
+        <ul class="tag-list"><li class="tag">MPTCP</li><li class="tag">Network</li><li class="tag">Sample</li></ul>
+      </header>
+
+      <div class="article-body">
+<p>これはブログページのデザイン確認用サンプル記事です。note からエクスポートした WXR（<code>.xml</code> または <code>.zip</code>）を取り込むと、このサンプル記事は自動的に実際の記事へ置き換わります。</p>
+<h2>背景</h2>
+<p>Multipath TCP（MPTCP）は複数のネットワーク経路を同時に活用してスループットや耐障害性を向上させるプロトコルですが、単一経路の TCP（CUBIC など）とボトルネックを共有する環境では公平性（Fairness）の設計が重要になります。</p>
+<blockquote><p>複数経路を使うフローが、単一経路の既存フローから過度に帯域を奪わないようにすることが、結合型輻輳制御（LIA / OLIA 等）の基本要件です。</p></blockquote>
+<h2>WXR インポート方法</h2>
+<pre><code>python3 scripts/import_wxr.py /path/to/note-export.xml</code></pre>
+<p>ZIPファイルのまま指定することも可能です。画像（<code>assets/</code>）が含まれている場合は <code>blog/assets/</code> へ自動的にコピーされます。</p>
+      </div>
+
+      <nav class="article-nav" aria-label="Post navigation">
+        <div></div>
+        <a href="./portfolio-redesign-log.html" class="article-nav-item article-nav-item--next">
+          <span class="article-nav-label" data-en="Older →" data-ja="古い記事 →">Older →</span>
+          <span class="article-nav-title">ポートフォリオサイトをエディトリアルデザインに刷新した記録</span>
+        </a>
+      </nav>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 Yuto Niki</span>
+      <span>eucaly-labs.net</span>
+    </div>
+  </footer>
+</body>
+</html>

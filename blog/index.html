@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blog | Yuto Niki</title>
+  <meta name="description" content="Articles, research notes, and archived posts by Yuto Niki." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Yuto Niki" />
+  <meta property="og:title" content="Blog | Yuto Niki" />
+  <meta property="og:description" content="Articles, research notes, and archived posts by Yuto Niki." />
+  <meta property="og:url" content="https://eucaly-labs.net/blog/" />
+  <meta property="og:image" content="https://eucaly-labs.net/images/profile.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Blog | Yuto Niki" />
+  <meta name="twitter:description" content="Articles, research notes, and archived posts by Yuto Niki." />
+  <meta name="twitter:image" content="https://eucaly-labs.net/images/profile.jpg" />
+  <link rel="icon" href="../images/profile.jpg" type="image/jpeg" />
+  <link rel="apple-touch-icon" href="../images/profile.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Noto+Sans+JP:wght@400;500&family=Shippori+Mincho:wght@500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+  <script src="../script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="brand">
+        <span class="brand-name">Yuto Niki</span>
+        <span class="brand-domain">eucaly-labs.net</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="../index.html" data-en="Home" data-ja="ホーム">Home</a></li>
+          <li><a href="../about/" data-en="About" data-ja="自己紹介">About</a></li>
+          <li><a href="../works/" data-en="Works" data-ja="作品">Works</a></li>
+          <li><a href="../blog/" aria-current="page" data-en="Blog" data-ja="ブログ">Blog</a></li>
+          <li><a href="../links/" data-en="Links" data-ja="リンク集">Links</a></li>
+        </ul>
+
+        <span class="header-updated" data-last-updated></span>
+
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang-choice="en" aria-pressed="true">EN</button>
+          <span class="lang-sep" aria-hidden="true">/</span>
+          <button type="button" class="lang-btn" data-lang-choice="ja" aria-pressed="false">JA</button>
+        </div>
+      </nav>
+
+      <div class="mobile-controls">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang-choice="en" aria-pressed="true">EN</button>
+          <span class="lang-sep" aria-hidden="true">/</span>
+          <button type="button" class="lang-btn" data-lang-choice="ja" aria-pressed="false">JA</button>
+        </div>
+        <button id="menuToggle" type="button" class="menu-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileMenu">
+          <span class="menu-icon" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobileMenu" class="mobile-menu" aria-label="Mobile">
+      <div class="container">
+        <ul class="mobile-nav-list">
+          <li><a href="../index.html" data-en="Home" data-ja="ホーム">Home</a></li>
+          <li><a href="../about/" data-en="About" data-ja="自己紹介">About</a></li>
+          <li><a href="../works/" data-en="Works" data-ja="作品">Works</a></li>
+          <li><a href="../blog/" aria-current="page" data-en="Blog" data-ja="ブログ">Blog</a></li>
+          <li><a href="../links/" data-en="Links" data-ja="リンク集">Links</a></li>
+        </ul>
+        <div class="mobile-updated" data-last-updated></div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="blog-header">
+      <div class="container">
+        <p class="blog-kicker" data-en="Writing &amp; Notes" data-ja="記事・ノート">Writing &amp; Notes</p>
+        <h1 class="blog-heading" data-en="Blog" data-ja="ブログ">Blog</h1>
+        <p class="blog-lead"
+           data-en="Notes on computer networks, medical AI, personal projects, and archived articles from note."
+           data-ja="コンピュータネットワーク、医療AI、個人開発に関するメモや、noteからのアーカイブ記事をまとめています。">
+          Notes on computer networks, medical AI, personal projects, and archived articles from note.
+        </p>
+      </div>
+    </section>
+
+    <section class="blog-year-group">
+      <div class="container section-grid">
+        <div class="section-heading">
+          <h2 class="blog-year-label">2026</h2>
+        </div>
+        <ol class="post-list">
+          <li class="post-row">
+            <a href="./posts/mptcp-congestion-control-notes.html" class="post-row-link">
+              <time class="post-date" datetime="2026-03-15">2026-03-15</time>
+              <div class="post-row-body">
+                <h2 class="post-row-title">Multipath TCP の輻輳制御と公平性についてのメモ</h2>
+                <p class="post-row-excerpt">これはブログページのデザイン確認用サンプル記事です。note からエクスポートした WXR（.xml または .zip）を取り込むと、実際の記事へ置き換わります。</p>
+                <div class="post-row-meta"><span class="tag">MPTCP</span><span class="tag">Network</span><span class="tag">Sample</span></div>
+              </div>
+              <span class="link-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+        </ol>
+      </div>
+    </section>
+    <section class="blog-year-group">
+      <div class="container section-grid">
+        <div class="section-heading">
+          <h2 class="blog-year-label">2025</h2>
+        </div>
+        <ol class="post-list">
+          <li class="post-row">
+            <a href="./posts/portfolio-redesign-log.html" class="post-row-link">
+              <time class="post-date" datetime="2025-11-20">2025-11-20</time>
+              <div class="post-row-body">
+                <h2 class="post-row-title">ポートフォリオサイトをエディトリアルデザインに刷新した記録</h2>
+                <p class="post-row-excerpt">ポートフォリオのデザインを見直し、紙面のようなオフホワイト背景と細い罫線、ユーカリグリーンの差し色で構成した記録です。</p>
+                <div class="post-row-meta"><span class="tag">Web</span><span class="tag">Design</span><span class="tag">Sample</span></div>
+              </div>
+              <span class="link-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 Yuto Niki</span>
+      <span>eucaly-labs.net</span>
+    </div>
+  </footer>
+</body>
+</html>

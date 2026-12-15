@@ -3,477 +3,213 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Yuto Niki | Portfolio</title>
-  <meta name="description" content="Personal portfolio website with profile, research, achievements, and links." />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <style>
-  @keyframes floatGlowA {
-    0%, 100% { transform: translate3d(-50%, 0, 0) scale(1); opacity: 0.22; }
-    50% { transform: translate3d(-46%, 24px, 0) scale(1.08); opacity: 0.34; }
-  }
-
-  @keyframes floatGlowB {
-    0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.14; }
-    50% { transform: translate3d(-18px, -22px, 0) scale(1.1); opacity: 0.24; }
-  }
-
-  @keyframes pulseNode {
-    0%, 100% { transform: scale(1); opacity: 0.65; box-shadow: 0 0 0 0 rgba(255,255,255,0.12); }
-    50% { transform: scale(1.18); opacity: 1; box-shadow: 0 0 0 14px rgba(255,255,255,0); }
-  }
-
-  @keyframes flowA {
-    0% { offset-distance: 0%; opacity: 0; }
-    8% { opacity: 1; }
-    92% { opacity: 1; }
-    100% { offset-distance: 100%; opacity: 0; }
-  }
-
-  @keyframes flowB {
-    0% { offset-distance: 100%; opacity: 0; }
-    8% { opacity: 1; }
-    92% { opacity: 1; }
-    100% { offset-distance: 0%; opacity: 0; }
-  }
-
-  @keyframes networkDrift {
-    0%, 100% { transform: translateY(0px) scale(1); opacity: 0.7; }
-    50% { transform: translateY(10px) scale(1.02); opacity: 1; }
-  }
-
-  @keyframes rotateEarth {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
-  }
-
-  .hero-glow-a { animation: floatGlowA 9s ease-in-out infinite; }
-  .hero-glow-b { animation: floatGlowB 12s ease-in-out infinite; }
-  .network-layer { animation: networkDrift 8s ease-in-out infinite; }
-  .earth-rotator {
-    position: absolute;
-    inset: 0;
-    animation: rotateEarth 42s linear infinite;
-    transform-origin: center;
-  }
-
-  .net-node { animation: pulseNode 3.6s ease-in-out infinite; }
-  .net-node.delay-1 { animation-delay: 0.8s; }
-  .net-node.delay-2 { animation-delay: 1.6s; }
-  .net-node.delay-3 { animation-delay: 2.4s; }
-  .net-node.delay-4 { animation-delay: 3.2s; }
-  .net-node.delay-5 { animation-delay: 4s; }
-  .net-node.delay-6 { animation-delay: 4.8s; }
-
-  .packet {
-    position: absolute;
-    width: 9px;
-    height: 9px;
-    border-radius: 9999px;
-    background: rgba(255,255,255,0.95);
-    box-shadow: 0 0 18px rgba(255,255,255,0.55);
-    opacity: 0;
-  }
-
-  .background-hero {
-    transition: opacity 0.35s ease;
-    will-change: opacity;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .hero-glow-a,
-    .hero-glow-b,
-    .network-layer,
-    .earth-rotator,
-    .net-node,
-    .packet,
-    .background-hero {
-      animation: none !important;
-      transition: none !important;
-    }
-  }
-  .menu-open .menu-line:nth-child(1) {
-    transform: translateY(0) rotate(45deg);
-  }
-  .menu-open .menu-line:nth-child(2) {
-    opacity: 0;
-  }
-  .menu-open .menu-line:nth-child(3) {
-    transform: translateY(0) rotate(-45deg);
-  }
-</style>
-<script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            base: '#070707',
-            panel: 'rgba(255,255,255,0.05)',
-            line: 'rgba(255,255,255,0.10)',
-            soft: '#a1a1aa'
-          },
-          boxShadow: {
-            glow: '0 10px 40px rgba(255,255,255,0.06)',
-            soft: '0 24px 80px rgba(0,0,0,0.45)'
-          },
-          backdropBlur: {
-            xs: '2px'
-          },
-          fontSize: {
-            hero: ['clamp(3rem, 8vw, 6.5rem)', { lineHeight: '0.95', letterSpacing: '-0.05em' }]
-          }
-        }
-      }
-    }
-  </script>
-  <script src="./background.js" defer></script>
+  <title>Yuto Niki</title>
+  <meta name="description" content="Personal portfolio website of Yuto Niki — profile, research, works, blog, and links." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Yuto Niki" />
+  <meta property="og:title" content="Yuto Niki" />
+  <meta property="og:description" content="Personal portfolio website of Yuto Niki — profile, research, works, blog, and links." />
+  <meta property="og:url" content="https://eucaly-labs.net/" />
+  <meta property="og:image" content="https://eucaly-labs.net/images/profile.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Yuto Niki" />
+  <meta name="twitter:description" content="Personal portfolio website of Yuto Niki — profile, research, works, blog, and links." />
+  <meta name="twitter:image" content="https://eucaly-labs.net/images/profile.jpg" />
+  <link rel="icon" href="./images/profile.jpg" type="image/jpeg" />
+  <link rel="apple-touch-icon" href="./images/profile.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Noto+Sans+JP:wght@400;500&family=Shippori+Mincho:wght@500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <script src="./script.js" defer></script>
+  <script src="./network-bg.js" defer></script>
 </head>
-<body class="min-h-screen bg-base text-zinc-100 antialiased selection:bg-white/20 selection:text-white">
-  <div id="backgroundHero" class="background-hero fixed inset-0 -z-10 overflow-hidden"></div>
+<body>
+  <div id="networkBackdrop" class="network-backdrop" aria-hidden="true">
+    <canvas id="networkCanvas"></canvas>
+  </div>
 
-  <header id="siteHeader" class="fixed inset-x-0 top-0 z-50 border-b border-white/8 bg-black/40 backdrop-blur-xl transition-transform duration-300">
-    <div class="mx-auto flex w-[min(1120px,calc(100%-24px))] md:w-[min(1120px,calc(100%-32px))] items-center justify-between py-4">
-      <div class="flex items-center gap-3">
-        <button id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu" class="flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/5 text-zinc-200 md:hidden">
-          <span class="sr-only">Menu</span>
-          <div class="relative h-5 w-5">
-            <span class="menu-line absolute left-0 top-1/2 h-[2px] w-full -translate-y-2 bg-current transition-all duration-300"></span>
-            <span class="menu-line absolute left-0 top-1/2 h-[2px] w-full bg-current transition-all duration-300"></span>
-            <span class="menu-line absolute left-0 top-1/2 h-[2px] w-full translate-y-2 bg-current transition-all duration-300"></span>
-          </div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./index.html" class="brand">
+        <span class="brand-name">Yuto Niki</span>
+        <span class="brand-domain">eucaly-labs.net</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="./index.html" aria-current="page" data-en="Home" data-ja="ホーム">Home</a></li>
+          <li><a href="./about/" data-en="About" data-ja="自己紹介">About</a></li>
+          <li><a href="./works/" data-en="Works" data-ja="作品">Works</a></li>
+          <li><a href="./blog/" data-en="Blog" data-ja="ブログ">Blog</a></li>
+          <li><a href="./links/" data-en="Links" data-ja="リンク集">Links</a></li>
+        </ul>
+
+        <span class="header-updated" data-last-updated></span>
+
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang-choice="en" aria-pressed="true">EN</button>
+          <span class="lang-sep" aria-hidden="true">/</span>
+          <button type="button" class="lang-btn" data-lang-choice="ja" aria-pressed="false">JA</button>
+        </div>
+      </nav>
+
+      <div class="mobile-controls">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang-choice="en" aria-pressed="true">EN</button>
+          <span class="lang-sep" aria-hidden="true">/</span>
+          <button type="button" class="lang-btn" data-lang-choice="ja" aria-pressed="false">JA</button>
+        </div>
+        <button id="menuToggle" type="button" class="menu-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileMenu">
+          <span class="menu-icon" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
         </button>
-
-        <a href="#top" class="text-[11px] uppercase tracking-[0.32em] text-zinc-400">YUTO NIKI</a>
       </div>
-
-      <nav class="hidden items-center gap-5 text-sm text-zinc-300 md:flex">
-        <a href="#about" class="transition hover:text-white" data-en="About" data-ja="自己紹介">About</a>
-        <a href="#biography" class="transition hover:text-white" data-en="Biography" data-ja="略歴">Biography</a>
-        <a href="#research" class="transition hover:text-white" data-en="Research" data-ja="研究">Research</a>
-        <a href="#achievements" class="transition hover:text-white" data-en="Achievements" data-ja="成果">Achievements</a>
-        <a href="#links" class="transition hover:text-white" data-en="Links" data-ja="リンク集">Links</a>
-        <button id="langToggle" class="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-zinc-200 transition hover:-translate-y-0.5 hover:border-white/20 hover:bg-white/10">日本語</button>
-      </nav>
     </div>
 
-    <div id="mobileMenu" class="pointer-events-none absolute inset-x-3 top-[calc(100%+10px)] z-50 rounded-3xl border border-white/10 bg-black/70 p-3 opacity-0 shadow-2xl backdrop-blur-xl transition duration-300 md:hidden">
-      <nav class="flex flex-col gap-2 text-sm text-zinc-200">
-        <a href="#about" class="rounded-2xl px-4 py-3 transition hover:bg-white/10" data-en="About" data-ja="自己紹介">About</a>
-        <a href="#biography" class="rounded-2xl px-4 py-3 transition hover:bg-white/10" data-en="Biography" data-ja="略歴">Biography</a>
-        <a href="#research" class="rounded-2xl px-4 py-3 transition hover:bg-white/10" data-en="Research" data-ja="研究">Research</a>
-        <a href="#achievements" class="rounded-2xl px-4 py-3 transition hover:bg-white/10" data-en="Achievements" data-ja="成果">Achievements</a>
-        <a href="#links" class="rounded-2xl px-4 py-3 transition hover:bg-white/10" data-en="Links" data-ja="リンク集">Links</a>
-        <button id="langToggleMobile" class="mt-1 rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-left text-zinc-100 transition hover:bg-white/10">日本語</button>
-      </nav>
-    </div>
+    <nav id="mobileMenu" class="mobile-menu" aria-label="Mobile">
+      <div class="container">
+        <ul class="mobile-nav-list">
+          <li><a href="./index.html" aria-current="page" data-en="Home" data-ja="ホーム">Home</a></li>
+          <li><a href="./about/" data-en="About" data-ja="自己紹介">About</a></li>
+          <li><a href="./works/" data-en="Works" data-ja="作品">Works</a></li>
+          <li><a href="./blog/" data-en="Blog" data-ja="ブログ">Blog</a></li>
+          <li><a href="./links/" data-en="Links" data-ja="リンク集">Links</a></li>
+        </ul>
+        <div class="mobile-updated" data-last-updated></div>
+      </div>
+    </nav>
   </header>
 
-  <main id="top" class="pt-24 md:pt-24">
-    <section class="flex min-h-[88svh] items-center py-8 md:min-h-[92vh] md:py-16">
-      <div class="mx-auto grid w-[min(1120px,calc(100%-24px))] md:w-[min(1120px,calc(100%-32px))] gap-14 md:grid-cols-[320px_1fr] md:items-center">
-        <div class="flex justify-center md:justify-start">
-          <div class="group relative h-40 w-40 flex-shrink-0 sm:h-52 sm:w-52 md:h-72 md:w-72">
-            <div class="absolute inset-0 rounded-full bg-white/10 blur-2xl transition duration-500 group-hover:bg-white/15"></div>
-            <div class="relative h-full w-full overflow-hidden rounded-full border border-white/15 bg-white/5 p-2 shadow-soft backdrop-blur-sm">
-              <div class="h-full w-full overflow-hidden rounded-full border border-white/10 bg-zinc-900">
-                <img src="./images/profile.jpg" alt="Profile photo" class="h-full w-full object-cover object-center" />
-              </div>
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="hero-eyebrow"
+               data-en="Master's Student · Network Researcher · Engineer"
+               data-ja="大学院生 · ネットワーク研究者 · エンジニア">
+              Master's Student · Network Researcher · Engineer
+            </p>
+            <h1 class="hero-title" data-en="Yuto Niki" data-ja="Yuto Niki">Yuto Niki</h1>
+            <p class="hero-subtitle"
+               data-en="Computer Networks, Protocol, Medical Imaging Engineering"
+               data-ja="コンピュータネットワーク, プロトコル, 医用画像工学">
+              Computer Networks, Protocol, Medical Imaging Engineering
+            </p>
+            <p class="hero-lead"
+               data-en="I build human-centered systems across networking, machine learning, embedded devices, and web interfaces. My work focuses on turning technical ideas into useful, reliable experiences."
+               data-ja="ネットワーク、機械学習、組み込み、Webインターフェースを横断しながら、人のために機能するシステムを作っています。技術的なアイデアを、実際に役立つ体験へ落とし込むことを重視しています。">
+              I build human-centered systems across networking, machine learning, embedded devices, and web interfaces. My work focuses on turning technical ideas into useful, reliable experiences.
+            </p>
+            <div class="hero-actions">
+              <a href="./about/" class="btn-primary" data-en="About &amp; Research" data-ja="自己紹介・研究を見る">About &amp; Research</a>
+              <a href="./blog/" class="btn-secondary" data-en="Read Blog" data-ja="ブログを読む">Read Blog</a>
             </div>
           </div>
+
+          <figure class="hero-portrait">
+            <div class="portrait-frame">
+              <img src="./images/profile.jpg" alt="Yuto Niki profile photo" width="232" height="232" />
+            </div>
+          </figure>
+        </div>
+
+        <div class="focus-strip" aria-label="Focus areas">
+          <div class="focus-item">
+            <span class="focus-index">01</span>
+            <span class="focus-label" data-en="Networking Research" data-ja="ネットワーク研究">Networking Research</span>
+          </div>
+          <div class="focus-item">
+            <span class="focus-index">02</span>
+            <span class="focus-label" data-en="Medical AI Research" data-ja="医療AI研究">Medical AI Research</span>
+          </div>
+          <div class="focus-item">
+            <span class="focus-index">03</span>
+            <span class="focus-label" data-en="Student Projects" data-ja="学生プロジェクト">Student Projects</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container section-grid">
+        <div class="section-heading">
+          <span class="section-num">01</span>
+          <h2 class="section-title" data-en="About" data-ja="自己紹介">About</h2>
         </div>
 
         <div>
-          <div class="mb-4 inline-flex rounded-full border border-white/10 bg-white/5 px-3 py-2 text-[10px] uppercase tracking-[0.24em] text-zinc-300 backdrop-blur-sm md:mb-5 md:px-4 md:text-[11px] md:tracking-[0.28em]" data-en="Master's Student / Network Researcher / Engineer" data-ja="大学院生 / ネットワーク研究者 / エンジニア">Master's Student / Network Researcher / Engineer</div>
-          <h1 class="text-4xl font-semibold leading-[0.95] tracking-[-0.05em] sm:text-6xl md:text-hero" data-en="Yuto Niki" data-ja="Yuto Niki">Yuto Niki</h1>
-          <h2 class="mt-4 text-xl font-medium text-zinc-400 sm:text-2xl md:mt-5" data-en="Computer Networks, Protocol, Medical Imaging Engineering" data-ja="コンピュータネットワーク, プロトコル, 医用画像工学">Computer Networks, Protocol, Medical Imaging Engineering</h2>
-          <p class="mt-5 max-w-3xl text-[15px] leading-7 sm:text-base sm:leading-8 md:mt-6 md:text-lg" style="color: #d4d4d8;"
-             data-en="I build human-centered systems across networking, machine learning, embedded devices, and web interfaces. My work focuses on turning technical ideas into useful, reliable experiences."
-             data-ja="ネットワーク、機械学習、組み込み、Webインターフェースを横断しながら、人のために機能するシステムを作っています。技術的なアイデアを、実際に役立つ体験へ落とし込むことを重視しています。">
-            I build human-centered systems across networking, machine learning, embedded devices, and web interfaces. My work focuses on turning technical ideas into useful, reliable experiences.
+          <p class="about-body"
+             data-en="I am a second-year master’s student at Okayama University. I belong to the Medical Information Network Laboratory, where I conduct research on communication protocols. I also work as a technical assistant at Okayama University Hospital, focusing on pathological image analysis for breast cancer. In addition, I am involved in collaborative research projects with companies, support AI education classes for high school students through the DX High School program, and work on personal development projects as a hobby."
+             data-ja="岡山大学大学院 修士2年です．医用情報ネットワーク学研究室に所属し，通信プロトコルに関する研究を行っています．また，岡山大学病院では技術補佐として，乳癌の病理画像解析にも取り組んでいます．そのほか，企業との共同研究や，高校生向けのAI活用授業（DXハイスクール）の支援，趣味での個人開発なども行っています．">
+            I am a second-year master’s student at Okayama University. I belong to the Medical Information Network Laboratory, where I conduct research on communication protocols. I also work as a technical assistant at Okayama University Hospital, focusing on pathological image analysis for breast cancer. In addition, I am involved in collaborative research projects with companies, support AI education classes for high school students through the DX High School program, and work on personal development projects as a hobby.
           </p>
-          <div class="mt-8 flex flex-wrap gap-3">
-            <a href="#research" class="rounded-full border border-white/10 bg-white text-black px-5 py-3 text-sm font-medium transition hover:-translate-y-0.5 hover:bg-zinc-200" data-en="Explore Research" data-ja="研究を見る">Explore Research</a>
-            <a href="#links" class="rounded-full border border-white/10 bg-white/5 px-5 py-3 text-sm text-zinc-200 backdrop-blur-sm transition hover:-translate-y-0.5 hover:bg-white/10" data-en="Open Links" data-ja="リンクを見る">Open Links</a>
-          </div>
-          <div class="mt-8 grid gap-3 sm:mt-10 sm:gap-4 sm:grid-cols-3">
-            <div class="rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur-sm">
-              <div class="text-2xl font-semibold">01</div>
-              <div class="mt-1 text-sm text-zinc-400" data-en="Networking Research" data-ja="ネットワーク研究">Networking Research</div>
-            </div>
-            <div class="rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur-sm">
-              <div class="text-2xl font-semibold">02</div>
-              <div class="mt-1 text-sm text-zinc-400" data-en="Medical AI Research" data-ja="医療AI研究">Medical AI Research</div>
-            </div>
-            <div class="rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur-sm">
-              <div class="text-2xl font-semibold">03</div>
-              <div class="mt-1 text-sm text-zinc-400" data-en="Student Projects" data-ja="学生プロジェクト">Student Projects</div>
-            </div>
-          </div>
+          <a href="./about/" class="section-more" data-en="Biography, Research &amp; Achievements →" data-ja="略歴・研究・業績を見る →">Biography, Research &amp; Achievements →</a>
         </div>
       </div>
     </section>
 
-    <section id="about" class="py-10 md:py-14">
-      <div class="mx-auto w-[min(1120px,calc(100%-24px))] md:w-[min(1120px,calc(100%-32px))]">
-        <div class="mb-5 text-[11px] uppercase tracking-[0.32em] text-zinc-500" data-en="About" data-ja="自己紹介">About</div>
-        <div class="rounded-[28px] border border-white/10 bg-white/5 p-6 text-zinc-300 shadow-glow backdrop-blur-md md:rounded-[32px] md:p-10"
-             data-en="I am a second-year master’s student at Okayama University.
-             I belong to the Medical Information Network Laboratory, where I conduct research on communication protocols.
-             I also work as a technical assistant at Okayama University Hospital, focusing on pathological image analysis for breast cancer.
-             In addition, I am involved in collaborative research projects with companies, support AI education classes for high school students through the DX High School program, and work on personal development projects as a hobby."
-             data-ja="岡山大学大学院 修士2年です．
-             医用情報ネットワーク学研究室に所属し，通信プロトコルに関する研究を行っています．
-             また，岡山大学病院では技術補佐として，乳癌の病理画像解析にも取り組んでいます．
-             そのほか，企業との共同研究や，高校生向けのAI活用授業（DXハイスクール）の支援，趣味での個人開発なども行っています．">
-          I am a master's student at Okayama University with interests in computer systems, networking, machine learning, and human-centered design. I enjoy combining research and implementation, especially when the result can be used in real environments.
-        </div>
-      </div>
-    </section>
-
-    <section id="biography" class="py-10 md:py-14">
-      <div class="mx-auto w-[min(1120px,calc(100%-24px))] md:w-[min(1120px,calc(100%-32px))]">
-        <div class="mb-5 text-[11px] uppercase tracking-[0.32em] text-zinc-500" data-en="Biography" data-ja="略歴">Biography</div>
-        <div class="rounded-[28px] border border-white/10 bg-white/5 p-6 shadow-glow backdrop-blur-md md:rounded-[32px] md:p-10">
-          <div class="space-y-5 text-zinc-300">
-            <div class="border-l border-white/15 pl-4 md:pl-5">
-              <div class="text-sm text-zinc-500">2025/04 − </div>
-              <div class="mt-1" data-en="Okayama University, Graduate School of Interdisciplinary Science and Engineering in Health Systems, Medical Devices and Materials Engineering Section" data-ja="岡山大学　大学院ヘルスシステム統合科学研究科　医療機器医用材料部門">Okayama University, Graduate School of Interdisciplinary Science and Engineering in Health Systems, Medical Devices and Materials Engineering Section</div>
-            </div>
-            <div class="border-l border-white/15 pl-4 md:pl-5">
-              <div class="text-sm text-zinc-500">2025/04 − </div>
-              <div class="mt-1" data-en="Okayama University Hospital, Center of Clinical Oncology, Technical Assistant" data-ja="岡山大学病院　腫瘍センター　技術補佐員">Okayama University Hospital, Center of Clinical Oncology, Technical Assistant</div>
-            </div>
-            <div class="border-l border-white/15 pl-4 md:pl-5">
-              <div class="text-sm text-zinc-500">2024/09 - 2025/03</div>
-              <div class="mt-1" data-en="Okayama University, Graduate School of Medicine, Dentistry, and Pharmaceutical Sciences, Technical Assistant" data-ja="岡山大学　医歯薬学域　技術補佐員">Okayama University, Graduate School of Medicine, Dentistry, and Pharmaceutical Sciences, Technical Assistant</div>
-            </div>
-            <div class="border-l border-white/15 pl-4 md:pl-5">
-              <div class="text-sm text-zinc-500">2022/04 - 2025/03</div>
-              <div class="mt-1" data-en="Communication and Network Engineering Track" data-ja="ネットワーク工学コース">Communication and Network Engineering Track</div>
-            </div>
-            <div class="border-l border-white/15 pl-4 md:pl-5">
-              <div class="text-sm text-zinc-500">2021/04 - 2025/03</div>
-              <div class="mt-1" data-en="Okayama University, School of Engineering, Information Technology, Electrical Engineering, and Mathematical and Data Sciences Program" data-ja="岡山大学　工学部工学科　情報・電気・数理データサイエンス系">Okayama University, School of Engineering, Information Technology, Electrical Engineering, and Mathematical and Data Sciences Program</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="research" class="py-10 md:py-14">
-      <div class="mx-auto w-[min(1120px,calc(100%-24px))] md:w-[min(1120px,calc(100%-32px))]">
-        <div class="mb-5 text-[11px] uppercase tracking-[0.32em] text-zinc-500" data-en="Research" data-ja="研究">Research</div>
-        <div class="grid gap-5 lg:grid-cols-2">
-          <article class="group rounded-[24px] border border-white/10 bg-white/5 p-5 shadow-glow backdrop-blur-md transition duration-300 hover:-translate-y-1 hover:border-white/20 hover:bg-white/[0.07] md:rounded-[28px] md:p-7">
-            <div class="mb-4 text-xs uppercase tracking-[0.24em] text-zinc-500">01</div>
-            <h3 class="text-xl font-medium tracking-tight md:text-2xl" data-en="Multipath TCP Congestion Control Algorithms" data-ja="Multipath TCP の輻輳制御アルゴリズム">Multipath TCP Congestion Control Algorithms</h3>
-            <p class="mt-4 text-[15px] leading-7 text-zinc-400 md:leading-8"
-               data-en="Research on improving throughput fairness between Multipath TCP and standard TCP under heterogeneous network conditions, with a focus on congestion control behavior and practical evaluation."
-               data-ja="異種ネットワーク条件下において、Multipath TCP と通常の TCP のスループット公平性を改善する研究です。輻輳制御の挙動と実験評価を行っています。">
-              Research on improving throughput fairness between Multipath TCP and standard TCP under heterogeneous network conditions, with a focus on congestion control behavior and practical evaluation.
-            </p>
-            <div class="mt-6 flex flex-wrap gap-2 text-xs text-zinc-300">
-              <span class="rounded-full border border-white/10 px-3 py-1">MPTCP</span>
-              <span class="rounded-full border border-white/10 px-3 py-1">Congestion Control</span>
-              <span class="rounded-full border border-white/10 px-3 py-1">Fairness</span>
-            </div>
-          </article>
-
-          <article class="group rounded-[24px] border border-white/10 bg-white/5 p-5 shadow-glow backdrop-blur-md transition duration-300 hover:-translate-y-1 hover:border-white/20 hover:bg-white/[0.07] md:rounded-[28px] md:p-7">
-            <div class="mb-4 text-xs uppercase tracking-[0.24em] text-zinc-500">02</div>
-            <h3 class="text-xl font-medium tracking-tight md:text-2xl" data-en="Dominant Mechanism of Resistance to CDK4/6 Inhibitors" data-ja="CDK4/6阻害剤に対する抵抗の主要メカニズム">Dominant Mechanism of Resistance to CDK4/6 Inhibitors</h3>
-            <p class="mt-4 text-[15px] leading-7 text-zinc-400 md:leading-8"
-               data-en="Research on the dominant mechanisms of resistance to CDK4/6 inhibitors in cancer cells, focusing on molecular targets and therapeutic strategies."
-               data-ja="がん細胞における CDK4/6阻害剤に対する抵抗の主要メカニズムに関する研究で、分子標的と治療戦略に焦点を当てています。">
-              Research on the dominant mechanisms of resistance to CDK4/6 inhibitors in cancer cells, focusing on molecular targets and therapeutic strategies.
-            </p>
-            <div class="mt-6 flex flex-wrap gap-2 text-xs text-zinc-300">
-              <span class="rounded-full border border-white/10 px-3 py-1">AI</span>
-              <span class="rounded-full border border-white/10 px-3 py-1">Embedded</span>
-              <span class="rounded-full border border-white/10 px-3 py-1">Web Systems</span>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="achievements" class="py-10 md:py-14">
-      <div class="mx-auto w-[min(1120px,calc(100%-24px))] md:w-[min(1120px,calc(100%-32px))]">
-
-        <div class="mb-5 text-[11px] uppercase tracking-[0.32em] text-zinc-500" data-en="Achievements" data-ja="業績">
-          Achievements
+    <section class="section">
+      <div class="container section-grid">
+        <div class="section-heading">
+          <span class="section-num">02</span>
+          <h2 class="section-title" data-en="Explore" data-ja="コンテンツ">Explore</h2>
         </div>
 
-        <div class="rounded-[28px] border border-white/10 bg-white/5 p-6 shadow-glow backdrop-blur-md md:rounded-[32px] md:p-10 text-zinc-300">
-
-          <ol class="list-decimal pl-5 space-y-5 text-zinc-300 marker:text-zinc-500 marker:font-medium">
-
-            <li class="pl-2 leading-7" style="color: #d4d4d8;">
-              Maki Tanioka, Taiyo Nakayama, <span style="text-decoration: underline;">Yuto Niki</span>, Kosuke Tohda, and Taichi Hirose, Daisuke Takabatake, Kenichi Morooka, Akihiro Nakaya, Tadahiko Shien.
-              "Deep Learning-guided Spatial Transcriptomics Identifies KRAS signaling as the Dominant Mechanism of Resistance to CDK4/6 Inhibitors",
-              San Antonio Breast Cancer Symposium, PS3-06-18, Dec 9, 2025  
-            </li>
-
-            <li class="pl-2 leading-7" style="color: #d4d4d8;">
-              Maki Tanioka, Nakayama Taiyo, Tomoki Marutani, <span style="text-decoration: underline;"></span>Yuto Niki</span>, Kenichi Morooka, Akihiro Nakaya、Tadahiko Shien.
-              "Novel Targets of CDK4/6 Inhibitors Identified Through Histopathology-Based AI Models and Spatial Transcriptomics",
-              日本癌学会口演, 2025年9月27日
-            </li>
-
-            <li class="pl-2 leading-7" style="color: #d4d4d8;">
-              <span style="text-decoration: underline;">Yuto Niki</span>, Hideyoshi Miura, Yuya Tarutani, Yukinobu Fukushima, Tokumi Yokohira.
-              "Investigation of Throughput Fairness in an Environment of Coexistence of Single Path TCP and Multipath TCP − Case of Coexistence of CUBIC and LIA",
-              IECIE Society Conference 2025.
-            </li>
-
-            <li class="pl-2 leading-7" style="color: #d4d4d8;">
-              谷岡真樹, 中山 太陽, 丸谷智輝, <span style="text-decoration: underline;">仁木優斗</span>, 遠田光佑, 廣瀬泰一, LI ZEHAO, 宮内翔子, 諸岡 健一, 中谷明宏, 枝園 忠彦.
-              "説明可能深層学習と空間的遺伝子発現を融合した薬剤の新規創薬標的の同定",
-              日本乳癌学会シンポジウム招待講演, 2025年6月27日
-            </li>
-            
-          </ol>
-
-        </div>
-      </div>
-    </section>
-
-    <section id="links" class="py-10 md:py-14">
-      <div class="mx-auto w-[min(1120px,calc(100%-24px))] md:w-[min(1120px,calc(100%-32px))]">
-        <div class="mb-5 text-[11px] uppercase tracking-[0.32em] text-zinc-500" data-en="Links" data-ja="リンク集">Links</div>
-        <div class="grid gap-5 md:grid-cols-3">
-          <a href="https://github.com/YutoNiki" target="_blank" rel="noreferrer" class="group rounded-[24px] border border-white/10 bg-white/5 p-5 backdrop-blur-md transition duration-300 hover:-translate-y-1 hover:border-white/20 hover:bg-white/[0.08] md:rounded-[28px] md:p-7">
-            <div class="text-sm text-zinc-500">01</div>
-            <div class="mt-3 text-xl font-medium md:text-2xl">GitHub</div>
-            <div class="mt-3 leading-7 text-zinc-400" data-en="Source code, experiments, and project repositories." data-ja="ソースコード、実験、プロジェクトのリポジトリ">Source code, experiments, and project repositories.</div>
+        <div class="link-list">
+          <a href="./about/" class="link-row">
+            <span class="link-name" data-en="About" data-ja="自己紹介・研究">About</span>
+            <span class="link-desc"
+                  data-en="Biography, research topics, and academic achievements."
+                  data-ja="略歴、通信プロトコル・医療AIの研究テーマ、学会発表などの業績。">
+              Biography, research topics, and academic achievements.
+            </span>
+            <span class="link-arrow" aria-hidden="true">→</span>
           </a>
 
-          <a href="https://researchmap.jp/yuto-niki" target="_blank" rel="noreferrer" class="group rounded-[24px] border border-white/10 bg-white/5 p-5 backdrop-blur-md transition duration-300 hover:-translate-y-1 hover:border-white/20 hover:bg-white/[0.08] md:rounded-[28px] md:p-7">
-            <div class="text-sm text-zinc-500">02</div>
-            <div class="mt-3 text-xl font-medium md:text-2xl">ResearchMap</div>
-            <div class="mt-3 leading-7 text-zinc-400" data-en="Research Activity and Publications" data-ja="研究活動と出版物">Research Activity and Publications</div>
+          <a href="./works/" class="link-row">
+            <span class="link-name" data-en="Works" data-ja="作品">Works</span>
+            <span class="link-desc"
+                  data-en="Personal software, embedded experiments, and engineering projects."
+                  data-ja="個人開発、組み込み、Webなどの制作物・プロジェクト一覧。">
+              Personal software, embedded experiments, and engineering projects.
+            </span>
+            <span class="link-arrow" aria-hidden="true">→</span>
           </a>
 
-          <a href="https://www.facebook.com/profile.php?id=61556614990043" target="_blank" rel="noreferrer" class="group rounded-[24px] border border-white/10 bg-white/5 p-5 backdrop-blur-md transition duration-300 hover:-translate-y-1 hover:border-white/20 hover:bg-white/[0.08] md:rounded-[28px] md:p-7">
-            <div class="text-sm text-zinc-500">03</div>
-            <div class="mt-3 text-2xl font-medium" data-en="Facebook" data-ja="Facebook">Facebook</div>
-            <div class="mt-3 leading-7 text-zinc-400" data-en="Click here to contact us" data-ja="ここをクリックしてお問い合わせください">Lab page, publications, blog, or related resources.</div>
+          <a href="./blog/" class="link-row">
+            <span class="link-name" data-en="Blog" data-ja="ブログ">Blog</span>
+            <span class="link-desc"
+                  data-en="Research notes, technical writing, and archived articles from note."
+                  data-ja="研究メモ、技術記事、noteからのアーカイブ記事。">
+              Research notes, technical writing, and archived articles from note.
+            </span>
+            <span class="link-arrow" aria-hidden="true">→</span>
+          </a>
+
+          <a href="./links/" class="link-row">
+            <span class="link-name" data-en="Links" data-ja="リンク集">Links</span>
+            <span class="link-desc"
+                  data-en="GitHub, ResearchMap, and Facebook profiles."
+                  data-ja="GitHub、ResearchMap、Facebookなどの外部リンク集。">
+              GitHub, ResearchMap, and Facebook profiles.
+            </span>
+            <span class="link-arrow" aria-hidden="true">→</span>
           </a>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="px-4 py-12 text-sm text-zinc-500 md:py-16">
-    <div class="mx-auto flex w-[min(1120px,calc(100%-24px))] md:w-[min(1120px,calc(100%-32px))] flex-col gap-3 border-t border-white/10 pt-8 md:flex-row md:items-center md:justify-between">
-      <div>© 2026 Yuto Niki. All rights reserved.</div>
-      <div class="text-zinc-600">Built with GitHub Pages and Tailwind CSS.</div>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 Yuto Niki</span>
+      <span>eucaly-labs.net</span>
     </div>
   </footer>
-
-  <script>
-    const toggleButton = document.getElementById('langToggle');
-    const toggleButtonMobile = document.getElementById('langToggleMobile');
-    const menuToggle = document.getElementById('menuToggle');
-    const mobileMenu = document.getElementById('mobileMenu');
-    let currentLang = 'en';
-
-    function applyLanguage(lang) {
-      document.documentElement.lang = lang;
-      document.querySelectorAll('[data-en]').forEach((el) => {
-        el.textContent = el.dataset[lang];
-      });
-      if (toggleButton) toggleButton.textContent = lang === 'en' ? '日本語' : 'English';
-      if (toggleButtonMobile) toggleButtonMobile.textContent = lang === 'en' ? '日本語' : 'English';
-      currentLang = lang;
-    }
-
-    const toggleLanguage = () => {
-      applyLanguage(currentLang === 'en' ? 'ja' : 'en');
-    };
-
-    if (toggleButton) toggleButton.addEventListener('click', toggleLanguage);
-    if (toggleButtonMobile) toggleButtonMobile.addEventListener('click', toggleLanguage);
-
-    const closeMobileMenu = () => {
-      if (!mobileMenu || !menuToggle) return;
-      mobileMenu.classList.add('pointer-events-none', 'opacity-0', '-translate-y-2');
-      mobileMenu.classList.remove('translate-y-0');
-      menuToggle.setAttribute('aria-expanded', 'false');
-    };
-
-    const openMobileMenu = () => {
-      if (!mobileMenu || !menuToggle) return;
-      mobileMenu.classList.remove('pointer-events-none', 'opacity-0', '-translate-y-2');
-      mobileMenu.classList.add('translate-y-0');
-      menuToggle.setAttribute('aria-expanded', 'true');
-    };
-
-    if (menuToggle && mobileMenu) {
-      mobileMenu.classList.add('-translate-y-2');
-      menuToggle.addEventListener('click', () => {
-        const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
-        if (isOpen) {
-          closeMobileMenu();
-          menuToggle.classList.remove('menu-open');
-        } else {
-          openMobileMenu();
-          menuToggle.classList.add('menu-open');
-        }
-      });
-
-      mobileMenu.querySelectorAll('a').forEach((link) => {
-        link.addEventListener('click', closeMobileMenu);
-      });
-
-      window.addEventListener('resize', () => {
-        if (window.innerWidth >= 768) closeMobileMenu();
-      });
-
-      document.addEventListener('click', (event) => {
-        if (!mobileMenu.contains(event.target) && !menuToggle.contains(event.target)) {
-          closeMobileMenu();
-        }
-      });
-    }
-
-    applyLanguage('en');
-
-    const siteHeader = document.getElementById('siteHeader');
-    let lastScrollY = window.scrollY;
-
-    const updateHeaderVisibility = () => {
-      if (!siteHeader) return;
-
-      const currentScrollY = window.scrollY;
-      const delta = currentScrollY - lastScrollY;
-      const isMobile = window.innerWidth < 768;
-
-      if (currentScrollY <= 20) {
-        siteHeader.classList.remove('-translate-y-full');
-      } else if (delta > (isMobile ? 4 : 8)) {
-        siteHeader.classList.add('-translate-y-full');
-      } else if (delta < (isMobile ? -4 : -8)) {
-        siteHeader.classList.remove('-translate-y-full');
-      }
-
-      lastScrollY = currentScrollY;
-    };
-
-    window.addEventListener('scroll', () => {
-      updateHeaderVisibility();
-      if (window.innerWidth < 768) {
-        const currentScrollY = window.scrollY;
-        if (currentScrollY > 40 && mobileMenu && menuToggle && menuToggle.getAttribute('aria-expanded') === 'true') {
-          mobileMenu.classList.add('pointer-events-none', 'opacity-0', '-translate-y-2');
-          mobileMenu.classList.remove('translate-y-0');
-          menuToggle.setAttribute('aria-expanded', 'false');
-        }
-      }
-    }, { passive: true });
-    updateHeaderVisibility();
-
-    
-  </script>
 </body>
 </html>
-
