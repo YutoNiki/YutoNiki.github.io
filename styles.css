@@ -31,6 +31,10 @@
   box-sizing: border-box;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 html {
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--header-height) + 1.5rem);
@@ -859,6 +863,391 @@ main,
   margin: 0;
 }
 
+/* ==========================================================================
+   Works Grid & Detail Modal
+   ========================================================================== */
+
+.works-section {
+  padding-block: clamp(2rem, 4vw, 3.25rem) clamp(3rem, 6vw, 4.5rem);
+  border-top: 1px solid var(--rule);
+}
+
+.works-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.work-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: left;
+  width: 100%;
+  padding: 1.5rem 1.55rem 1.35rem;
+  background-color: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.work-card:hover {
+  border-color: var(--accent);
+  background-color: #ffffff;
+}
+
+.work-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+}
+
+.work-card-num {
+  color: var(--accent);
+}
+
+.work-card-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(88px, 31%);
+  gap: 1.15rem;
+  align-items: center;
+}
+
+.work-card-logo-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  justify-self: center;
+  width: 100%;
+  max-width: 112px;
+  aspect-ratio: 1 / 1;
+}
+
+.work-card-logo {
+  width: 100%;
+  height: 100%;
+  border-radius: 18px;
+  object-fit: contain;
+  display: block;
+}
+
+.work-card-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.32rem;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  transition: color 0.18s ease;
+}
+
+.work-card:hover .work-card-title {
+  color: var(--accent);
+}
+
+.work-card-summary {
+  margin: 0.65rem 0 0;
+  font-size: 0.9rem;
+  line-height: 1.68;
+  color: var(--ink-secondary);
+}
+
+.work-card-footer {
+  margin-top: 1.35rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.work-card-footer .tag-list {
+  margin-top: 0;
+}
+
+.work-card-more {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  transition: color 0.18s ease, transform 0.18s ease;
+}
+
+.work-card:hover .work-card-more {
+  color: var(--accent);
+  transform: translateX(2px);
+}
+
+/* Detail Modal */
+.work-modal {
+  padding: 0;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  background-color: var(--bg);
+  color: var(--ink);
+  width: min(700px, calc(100vw - 2rem));
+  max-height: calc(100dvh - 3rem);
+  overflow-y: auto;
+  box-shadow: 0 24px 60px rgba(26, 29, 26, 0.16);
+}
+
+.work-modal::backdrop {
+  background: rgba(26, 29, 26, 0.42);
+  backdrop-filter: blur(2px);
+}
+
+.work-modal-inner {
+  padding: clamp(1.5rem, 4vw, 2.25rem);
+}
+
+.work-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.work-modal-meta {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--accent);
+  margin: 0 0 0.4rem;
+}
+
+.work-modal-title-row {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.work-modal-logo {
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.work-modal-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.55rem, 3vw, 2rem);
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.work-modal-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  line-height: 1;
+  color: var(--ink-secondary);
+  transition: border-color 0.18s ease, color 0.18s ease, background-color 0.18s ease;
+}
+
+.work-modal-close:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+  background-color: var(--bg-subtle);
+}
+
+.work-modal-body {
+  padding-top: 1.4rem;
+}
+
+.work-modal-desc {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.8;
+  color: var(--ink);
+}
+
+.work-modal-subhead {
+  margin: 1.6rem 0 0.65rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.work-modal-highlights {
+  margin: 0;
+  padding-left: 1.25rem;
+  color: var(--ink-secondary);
+  font-size: 0.93rem;
+  line-height: 1.75;
+}
+
+.work-modal-highlights li {
+  margin-bottom: 0.35rem;
+}
+
+.work-modal-gallery {
+  margin: 0 0 1.4rem;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.work-modal-gallery--single {
+  grid-template-columns: 1fr;
+}
+
+.work-modal-gallery--grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.work-shot {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.work-shot-link {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  background-color: var(--surface);
+  transition: border-color 0.18s ease;
+}
+
+.work-shot-link:hover {
+  border-color: var(--accent);
+}
+
+.work-shot-link img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.work-shot-caption {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--ink-muted);
+  text-align: center;
+}
+
+.work-modal-pdf {
+  margin: 0 0 1.45rem;
+}
+
+.work-pdf-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  background-color: var(--bg-subtle);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.work-pdf-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.work-pdf-status {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  background-color: var(--bg-subtle);
+}
+
+.work-pdf-controls {
+  margin-top: 0.6rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.6rem 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+}
+
+.work-pdf-pager {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.work-pdf-btn {
+  padding: 0.28rem 0.65rem;
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  background-color: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  transition: border-color 0.18s ease, color 0.18s ease, background-color 0.18s ease;
+}
+
+.work-pdf-btn:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.work-pdf-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.work-pdf-page {
+  min-width: 3.8rem;
+  text-align: center;
+  color: var(--ink-secondary);
+}
+
+.work-pdf-link {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.work-pdf-link:hover {
+  color: var(--accent-hover);
+}
+
+.work-modal-actions {
+  margin-top: 1.85rem;
+  padding-top: 1.35rem;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.35rem;
+}
+
 .blog-year-group {
   padding-block: clamp(2rem, 4vw, 3rem);
   border-top: 1px solid var(--rule);
@@ -1251,6 +1640,14 @@ main,
     text-align: left;
     align-items: flex-start;
   }
+
+  .works-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .work-modal-gallery--grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 480px) {
@@ -1261,6 +1658,15 @@ main,
   .pub-item {
     grid-template-columns: 1.9rem minmax(0, 1fr);
     gap: 0.5rem;
+  }
+
+  .work-card-main {
+    grid-template-columns: minmax(0, 1fr) 76px;
+    gap: 0.9rem;
+  }
+
+  .work-card-logo {
+    border-radius: 14px;
   }
 }
 

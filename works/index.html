@@ -22,6 +22,8 @@
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Noto+Sans+JP:wght@400;500&family=Shippori+Mincho:wght@500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../styles.css" />
   <script src="../script.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
+  <script src="./works.js" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -85,47 +87,171 @@
         <p class="page-kicker" data-en="Selected Projects &amp; Builds" data-ja="制作物・個人開発">Selected Projects &amp; Builds</p>
         <h1 class="page-heading" data-en="Works" data-ja="作品">Works</h1>
         <p class="page-lead"
-           data-en="Personal software, embedded prototypes, and experimental tools."
-           data-ja="個人開発のソフトウェア、組み込みプロトタイプ、実験的なツールなどをまとめています。">
-          Personal software, embedded prototypes, and experimental tools.
+           data-en="Personal software, mobile apps, and hackathon builds. Select any card to view details."
+           data-ja="個人開発のアプリ、Webツール、ハッカソン作品などをまとめています。各カードを押すと詳細が表示されます。">
+          Personal software, mobile apps, and hackathon builds. Select any card to view details.
         </p>
       </div>
     </section>
 
-    <section class="section">
-      <div class="container section-grid">
-        <div class="section-heading">
-          <span class="section-num">01</span>
-          <h2 class="section-title" data-en="Projects" data-ja="プロジェクト">Projects</h2>
-        </div>
-
-        <div>
-          <p class="empty-note"
-             data-en="Project entries are currently being curated. In the meantime, source code and ongoing experiments are published on GitHub."
-             data-ja="掲載する作品を整理中です。公開中のソースコードや実験リポジトリは GitHub からご覧いただけます。">
-            Project entries are currently being curated. In the meantime, source code and ongoing experiments are published on GitHub.
-          </p>
-          <a href="https://github.com/YutoNiki" target="_blank" rel="noreferrer" class="section-more" data-en="View repositories on GitHub ↗" data-ja="GitHub のリポジトリを見る ↗">View repositories on GitHub ↗</a>
-
-          <!-- Project item template:
-          <div class="research-list">
-            <article class="research-item">
-              <div class="research-header">
-                <span class="research-num">01</span>
-                <h3 class="research-title">Project Name</h3>
+    <section class="works-section">
+      <div class="container">
+        <div class="works-grid">
+          <button type="button" class="work-card" data-work-id="pearl-peq">
+            <div>
+              <div class="work-card-top">
+                <span class="work-card-num">01</span>
+                <span data-en="Android · Audio / USB HID" data-ja="Android · オーディオ / USB HID">Android · Audio / USB HID</span>
               </div>
-              <p class="research-desc">Short description of what it does and why it was built.</p>
+              <div class="work-card-main">
+                <div>
+                  <h2 class="work-card-title" data-en="PearlPEQ" data-ja="PearlPEQ">PearlPEQ</h2>
+                  <p class="work-card-summary"
+                     data-en="Unofficial Android 10-band Parametric EQ &amp; DAC controller app for TRN Black Pearl via USB HID."
+                     data-ja="TRN Black Pearl USB DAC 向けの非公式 Android 10バンドPEQ＆DACコントローラーアプリ。">
+                    Unofficial Android 10-band Parametric EQ &amp; DAC controller app for TRN Black Pearl via USB HID.
+                  </p>
+                </div>
+                <div class="work-card-logo-wrap">
+                  <img src="./assets/logo-pearl-peq.svg" alt="" class="work-card-logo" width="112" height="112" />
+                </div>
+              </div>
+            </div>
+            <div class="work-card-footer">
               <ul class="tag-list">
-                <li class="tag">Tag 1</li>
-                <li class="tag">Tag 2</li>
+                <li class="tag">Kotlin</li>
+                <li class="tag">Compose</li>
+                <li class="tag">USB HID</li>
               </ul>
-            </article>
-          </div>
-          -->
+              <span class="work-card-more" data-en="Details →" data-ja="詳細 →">Details →</span>
+            </div>
+          </button>
+
+          <button type="button" class="work-card" data-work-id="hands-up">
+            <div>
+              <div class="work-card-top">
+                <span class="work-card-num">02</span>
+                <span data-en="Web App · Edge / IoT" data-ja="Webアプリ · 軽量運用">Web App · Edge / IoT</span>
+              </div>
+              <div class="work-card-main">
+                <div>
+                  <h2 class="work-card-title" data-en="HandsUp" data-ja="HandsUp">HandsUp</h2>
+                  <p class="work-card-summary"
+                     data-en="Lightweight anonymous real-time Q&amp;A app engineered to run continuously on a Raspberry Pi Zero 2 W."
+                     data-ja="Raspberry Pi Zero 2 W でも常駐稼働できる、授業・イベント向けの匿名リアルタイム質問フォーム。">
+                    Lightweight anonymous real-time Q&amp;A app engineered to run continuously on a Raspberry Pi Zero 2 W.
+                  </p>
+                </div>
+                <div class="work-card-logo-wrap">
+                  <img src="./assets/logo-hands-up.svg?v=2" alt="" class="work-card-logo" width="112" height="112" />
+                </div>
+              </div>
+            </div>
+            <div class="work-card-footer">
+              <ul class="tag-list">
+                <li class="tag">TypeScript</li>
+                <li class="tag">React</li>
+                <li class="tag">Hono</li>
+              </ul>
+              <span class="work-card-more" data-en="Details →" data-ja="詳細 →">Details →</span>
+            </div>
+          </button>
+
+          <button type="button" class="work-card" data-work-id="si-nsa">
+            <div>
+              <div class="work-card-top">
+                <span class="work-card-num">03</span>
+                <span data-en="Local LLM · Hackathon" data-ja="ローカルLLM · ハッカソン">Local LLM · Hackathon</span>
+              </div>
+              <div class="work-card-main">
+                <div>
+                  <h2 class="work-card-title" data-en="SI-NSA" data-ja="SI-NSA">SI-NSA</h2>
+                  <p class="work-card-summary"
+                     data-en="Privacy-preserving academic paper self-review system running on Okayama University's on-campus local LLM."
+                     data-ja="岡山大学の学内ローカルLLM「おいとま」上で動く、論文データを学外に出さない投稿前セルフレビューシステム。">
+                    Privacy-preserving academic paper self-review system running on Okayama University's on-campus local LLM.
+                  </p>
+                </div>
+                <div class="work-card-logo-wrap">
+                  <img src="./assets/logo-si-nsa.svg" alt="" class="work-card-logo" width="112" height="112" />
+                </div>
+              </div>
+            </div>
+            <div class="work-card-footer">
+              <ul class="tag-list">
+                <li class="tag">Python</li>
+                <li class="tag">Local LLM</li>
+                <li class="tag">Docker</li>
+              </ul>
+              <span class="work-card-more" data-en="Details →" data-ja="詳細 →">Details →</span>
+            </div>
+          </button>
+
+          <button type="button" class="work-card" data-work-id="openpanet">
+            <div>
+              <div class="work-card-top">
+                <span class="work-card-num">04</span>
+                <span data-en="Desktop / Web · Drawing" data-ja="デスクトップ / Web · 描画">Desktop / Web · Drawing</span>
+              </div>
+              <div class="work-card-main">
+                <div>
+                  <h2 class="work-card-title" data-en="OpenPanet" data-ja="OpenPanet">OpenPanet</h2>
+                  <p class="work-card-summary"
+                     data-en="Open-source standalone whiteboard app with Wacom pen pressure and high-frequency pointer tracking."
+                     data-ja="単体HTMLおよびWindowsアプリとして動作する、Wacom筆圧・高精度ペン追従対応のホワイトボードアプリ。">
+                    Open-source standalone whiteboard app with Wacom pen pressure and high-frequency pointer tracking.
+                  </p>
+                </div>
+                <div class="work-card-logo-wrap">
+                  <img src="./assets/logo-openpanet.svg" alt="" class="work-card-logo" width="112" height="112" />
+                </div>
+              </div>
+            </div>
+            <div class="work-card-footer">
+              <ul class="tag-list">
+                <li class="tag">Canvas</li>
+                <li class="tag">JavaScript</li>
+                <li class="tag">Windows</li>
+              </ul>
+              <span class="work-card-more" data-en="Details →" data-ja="詳細 →">Details →</span>
+            </div>
+          </button>
         </div>
       </div>
     </section>
   </main>
+
+  <dialog id="workModal" class="work-modal" aria-labelledby="modalTitle">
+    <div class="work-modal-inner">
+      <div class="work-modal-header">
+        <div>
+          <p id="modalMeta" class="work-modal-meta"></p>
+          <div class="work-modal-title-row">
+            <img id="modalLogo" src="" alt="" class="work-modal-logo" width="38" height="38" hidden />
+            <h2 id="modalTitle" class="work-modal-title"></h2>
+          </div>
+        </div>
+        <button id="modalClose" type="button" class="work-modal-close" aria-label="Close">×</button>
+      </div>
+
+      <div class="work-modal-body">
+        <div id="modalGallery" class="work-modal-gallery" hidden></div>
+        <div id="modalPdf" class="work-modal-pdf" hidden></div>
+        <p id="modalDesc" class="work-modal-desc"></p>
+
+        <h3 class="work-modal-subhead" data-en="Highlights" data-ja="主な機能・特徴">Highlights</h3>
+        <ul id="modalHighlights" class="work-modal-highlights"></ul>
+
+        <h3 class="work-modal-subhead" data-en="Tech Stack" data-ja="技術スタック">Tech Stack</h3>
+        <ul id="modalTags" class="tag-list"></ul>
+
+        <div class="work-modal-actions">
+          <a id="modalRepo" href="#" target="_blank" rel="noreferrer" class="btn-primary">View on GitHub ↗</a>
+          <a id="modalDemo" href="#" target="_blank" rel="noreferrer" class="btn-secondary" hidden>Live Demo ↗</a>
+        </div>
+      </div>
+    </div>
+  </dialog>
 
   <footer class="site-footer">
     <div class="container footer-inner">
