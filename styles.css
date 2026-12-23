@@ -1248,6 +1248,14 @@ main,
   gap: 1rem 1.35rem;
 }
 
+.work-modal-note {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+  line-height: 1.6;
+}
+
 .blog-year-group {
   padding-block: clamp(2rem, 4vw, 3rem);
   border-top: 1px solid var(--rule);

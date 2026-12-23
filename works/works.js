@@ -1,5 +1,41 @@
 (() => {
   const WORKS = {
+    "kokkai": {
+      logo: "./assets/logo-kokkai.svg",
+      category: { en: "From-Scratch LLM · Self-Hosted", ja: "独自学習LLM · 自宅サーバ運用" },
+      year: "2026",
+      title: { en: "KokkAI — National Diet Answer Generator", ja: "KokkAI — 国会答弁生成システム" },
+      description: {
+        en: "A compact Japanese language model (~100M parameters, v2.1 trained on 3B cumulative tokens) built from scratch using National Diet minutes and public Japanese corpora, paired with a parliamentary-proceedings web UI conforming to Japan's Digital Agency Design System (DADS).",
+        ja: "国会会議録および公開日本語コーパスを用いてゼロから事前学習した小型日本語言語モデル（約1億パラメータ・v2.1累計30億トークン）と、デジタル庁デザインシステム（DADS）準拠の国会答弁生成Webアプリケーションです。",
+      },
+      highlights: {
+        en: [
+          "From-scratch 100.1M-parameter Japanese LLM trained across multiple stages (Pre-training, SFT, and DPO)",
+          "Switchable checkpoints (v2.1 DPO / SFT, pure v2 DPO without external models, v1 SFT, and base pre-trained model)",
+          "Fine-grained generation controls including Temperature, max output tokens, continuation mode, and one-click sample questions",
+          "Clean proceedings-style web interface styled after Japan's Digital Agency Design System, self-hosted on a home server",
+        ],
+        ja: [
+          "100.1Mパラメータの小型日本語LLMをゼロから事前学習し、SFT・DPOまで一貫して構築（v2.1・累計30億トークン）",
+          "v2.1最新DPO・SFT、外部モデル不使用の純血v2 DPO、v1、事前学習ベースモデルなど複数チェックポイントを切替可能",
+          "Temperature・最大生成トークン数・続き書きモード・ワンクリック質疑例を備えた操作UI",
+          "デジタル庁デザインシステム準拠の議事進行風インターフェースを自宅サーバ上でセルフホスト運用",
+        ],
+      },
+      tags: ["Japanese LLM (100M)", "Pre-training", "SFT / DPO", "DADS UI", "Self-Hosted"],
+      screenshots: [
+        {
+          url: "./assets/kokkai-ui.png",
+          caption: { en: "KokkAI Web Interface", ja: "KokkAI 画面UI" },
+        },
+      ],
+      note: {
+        en: "Hosted privately on a home server — URL is not publicly listed (overview only).",
+        ja: "自宅サーバ上で運用しているため、公開URLは掲載せず概要のみ紹介しています。",
+      },
+    },
+
     "pearl-peq": {
       logo: "./assets/logo-pearl-peq.svg",
       category: { en: "Android · Audio / USB HID", ja: "Android · オーディオ / USB HID" },
@@ -168,6 +204,7 @@
   const tagsEl = document.getElementById("modalTags");
   const repoEl = document.getElementById("modalRepo");
   const demoEl = document.getElementById("modalDemo");
+  const noteEl = document.getElementById("modalNote");
   const closeBtn = document.getElementById("modalClose");
 
   let activeWorkId = null;
@@ -403,8 +440,13 @@
       tagsEl.appendChild(li);
     });
 
-    repoEl.href = work.repo;
-    repoEl.textContent = lang === "ja" ? "GitHub で見る ↗" : "View on GitHub ↗";
+    if (work.repo) {
+      repoEl.href = work.repo;
+      repoEl.textContent = lang === "ja" ? "GitHub で見る ↗" : "View on GitHub ↗";
+      repoEl.hidden = false;
+    } else {
+      repoEl.hidden = true;
+    }
 
     if (work.demo) {
       demoEl.href = work.demo.url;
@@ -412,6 +454,15 @@
       demoEl.hidden = false;
     } else {
       demoEl.hidden = true;
+    }
+
+    if (noteEl) {
+      if (work.note && work.note[lang]) {
+        noteEl.textContent = work.note[lang];
+        noteEl.hidden = false;
+      } else {
+        noteEl.hidden = true;
+      }
     }
   }
 

@@ -97,6 +97,35 @@
     <section class="works-section">
       <div class="container">
         <div class="works-grid">
+          <button type="button" class="work-card" data-work-id="kokkai">
+            <div>
+              <div class="work-card-top">
+                <span data-en="From-Scratch LLM · Self-Hosted" data-ja="独自学習LLM · 自宅サーバ運用">From-Scratch LLM · Self-Hosted</span>
+              </div>
+              <div class="work-card-main">
+                <div>
+                  <h2 class="work-card-title" data-en="KokkAI" data-ja="KokkAI">KokkAI</h2>
+                  <p class="work-card-summary"
+                     data-en="100M-parameter Japanese LLM trained from scratch on National Diet minutes, with a Digital Agency Design System UI."
+                     data-ja="国会会議録等からゼロから事前学習した100Mパラメータの日本語LLMと、デジタル庁デザインシステム準拠の答弁生成UI。">
+                    100M-parameter Japanese LLM trained from scratch on National Diet minutes, with a Digital Agency Design System UI.
+                  </p>
+                </div>
+                <div class="work-card-logo-wrap">
+                  <img src="./assets/logo-kokkai.svg" alt="" class="work-card-logo" width="112" height="112" />
+                </div>
+              </div>
+            </div>
+            <div class="work-card-footer">
+              <ul class="tag-list">
+                <li class="tag">LLM (100M)</li>
+                <li class="tag">DPO / SFT</li>
+                <li class="tag">Self-Hosted</li>
+              </ul>
+              <span class="work-card-more" data-en="Details →" data-ja="詳細 →">Details →</span>
+            </div>
+          </button>
+
           <button type="button" class="work-card" data-work-id="pearl-peq">
             <div>
               <div class="work-card-top">
@@ -244,6 +273,7 @@
         <div class="work-modal-actions">
           <a id="modalRepo" href="#" target="_blank" rel="noreferrer" class="btn-primary">View on GitHub ↗</a>
           <a id="modalDemo" href="#" target="_blank" rel="noreferrer" class="btn-secondary" hidden>Live Demo ↗</a>
+          <p id="modalNote" class="work-modal-note" hidden></p>
         </div>
       </div>
     </div>
