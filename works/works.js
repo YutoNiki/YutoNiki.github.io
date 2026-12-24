@@ -1,5 +1,42 @@
 (() => {
   const WORKS = {
+    "bluewalker": {
+      logo: "./assets/logo-bluewalker.svg",
+      category: { en: "Web Simulator · 3D / Audio", ja: "Webシミュレーター · 3D / 音響" },
+      year: "2026",
+      title: { en: "BLUEWALKER — Tactical Cyber-Operations Console", ja: "BLUEWALKER — Tactical Cyber-Operations Console" },
+      description: {
+        en: "A cinematic, technically grounded OS-style floating-window web hacking simulator built with Vite, React, TypeScript, Three.js, and the Web Audio API. Every keystroke advances live terminal commands linked to 10 synchronized tactical GUI modules.",
+        ja: "映画的かつ技術的リアリティを追求した、OS風フローティングウィンドウ型Webハッキングシミュレーター（Vite + React + TypeScript + Three.js + Web Audio API）。1キー1文字のターミナル入力に連動し、10種のGUIモジュールと音響が同期展開します。",
+      },
+      highlights: {
+        en: [
+          "4 selectable mission scenarios (ERP/SWIFT ledger, BGP/SIP intercept, RTSP/HQ-9 radar jamming, super-resolution facial ID) plus endless LIVE-OPS mode",
+          "Strict 1-key-per-character terminal engine with kill-chain timeline (ATT&CK tactics, trace meter) and animated command-to-window data links",
+          "Free-floating window manager across 11 draggable, 8-way resizable windows with GRID / FOCUS / CASCADE / FREE layouts and dock",
+          "10 rich GUI modules (3D globe, 4ch CCTV matrix, radar scope, 2ch spectrogram, hex dump/ROP, network topology) and zero-asset procedural Web Audio",
+        ],
+        ja: [
+          "4つの作戦シナリオ（ERP/SWIFT改ざん、BGP/SIP傍受、RTSP/防空レーダージャミング、超解像顔認証）とエンドレス LIVE-OPS モードを搭載",
+          "1キー1文字進行の厳密なターミナル入力エンジン、ATT&CK戦術・逆探知率のキルチェーンタイムライン、ウィンドウ連動演出",
+          "全11ウィンドウの自由ドラッグ・8方向リサイズ・ピン留め対応と、GRID / FOCUS / CASCADE / FREE の4レイアウト切替",
+          "3D地球儀・4ch監視カメラ・レーダースコープ・声紋スペクトログラム等10種のGUIモジュールと、外部音源ゼロのプロシージャル Web Audio 音響",
+        ],
+      },
+      tags: ["TypeScript", "React", "Vite", "Three.js", "Web Audio API"],
+      screenshots: [
+        {
+          url: "./assets/bluewalker-ui.jpg",
+          caption: { en: "BLUEWALKER Tactical Cyber-Operations Console", ja: "BLUEWALKER コンソールイメージ" },
+        },
+      ],
+      repo: "https://github.com/YutoNiki/bluewalker-console",
+      demo: {
+        url: "https://bluewalker.eucaly-labs.net/",
+        label: { en: "Launch App ↗", ja: "アプリを開く ↗" },
+      },
+    },
+
     "kokkai": {
       logo: "./assets/logo-kokkai.svg",
       category: { en: "From-Scratch LLM · Self-Hosted", ja: "独自学習LLM · 自宅サーバ運用" },
